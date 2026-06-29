@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Carvo{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="/" class="logo">
+            <img src="{{ url_for('static', filename='caricon.png') }}" alt="Carvo">
+            <span>CARVO</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                <i class="fa-solid fa-house"></i><span>Home</span></a></li>
+            <li><a href="/about" class="nav-link {% if request.path == '/about' %}active{% endif %}">
+                <i class="fa-solid fa-circle-info"></i><span>About</span></a></li>
+            {% if session.get('user') %}
+                <li><a href="/predict" class="nav-link {% if request.path == '/predict' %}active{% endif %}">
+                    <i class="fa-solid fa-car-side"></i><span>Predict</span></a></li>
+                <li><a href="/profile" class="nav-link {% if request.path == '/profile' %}active{% endif %}">
+                    <i class="fa-solid fa-user"></i><span>Profile</span></a></li>
+                <li><a href="/logout" class="nav-link logout-link">
+                    <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+            {% else %}
+                <li><a href="/login" class="nav-link {% if request.path == '/login' %}active{% endif %}">
+                    <i class="fa-solid fa-lock"></i><span>Login</span></a></li>
+                <li><a href="/register" class="nav-btn">Get Started</a></li>
+            {% endif %}
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer>
+    <div class="footer-inner">
+        <a href="/" class="footer-logo">CARVO</a>
+        <p>AI-Powered Car Price Prediction for the Egyptian Market</p>
+        <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/predict">Predict</a>
+            {% if session.get('user') %}<a href="/profile">Profile</a>
+            {% else %}<a href="/register">Register</a>{% endif %}
+        </div>
+        <p class="footer-copy">© 2026 Carvo &mdash; Developed by Mohamed Sayed</p>
+    </div>
+</footer>
+
+<script>
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+    document.getElementById('hamburger').addEventListener('click', function() {
+        this.classList.toggle('open');
+        document.getElementById('navLinks').classList.toggle('open');
+    });
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
