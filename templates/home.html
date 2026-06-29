@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Carvo | AI Car Price Prediction{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fa-solid fa-bolt"></i> Powered by Machine Learning</div>
+        <h1>KNOW YOUR<br><span class="accent">CAR'S</span><br>TRUE VALUE</h1>
+        <p>Instant, accurate price prediction for the Egyptian car market — trained on real local data.</p>
+        <div class="hero-actions">
+            <a href="/predict" class="btn-primary">Start Prediction <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="/register" class="btn-ghost">Create Account</a>
+        </div>
+    </div>
+    <div class="hero-scroll"><i class="fa-solid fa-chevron-down"></i></div>
+</section>
+
+<section class="features">
+    <div class="section-inner">
+        <div class="section-tag">Why Carvo</div>
+        <h2 class="section-title">Built for the Egyptian Market</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>Real AI Model</h3>
+                <p>Random Forest trained on real Egyptian car listings from local marketplaces.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Instant Results</h3>
+                <p>Get your car's estimated market value in under a second.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Secure & Private</h3>
+                <p>Your data is protected. Passwords are hashed and stored securely.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>94%+ Accuracy</h3>
+                <p>Our model achieves over 94% accuracy on real market data.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-inner">
+        <h2>Ready to find out what your car is worth?</h2>
+        <a href="/predict" class="btn-primary large">Predict Now <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</section>
+{% endblock %}
