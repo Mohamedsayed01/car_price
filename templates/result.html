@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Carvo | Prediction Result{% endblock %}
+{% block content %}
+<section class="result-section fullbg result-bg">
+    <div class="auth-overlay"></div>
+    <div class="result-inner">
+        <div class="result-card">
+            <div class="result-icon"><i class="fa-solid fa-tags"></i></div>
+            <p class="result-label">Estimated Market Value</p>
+            <h1 class="result-price">EGP {{ "{:,}".format(price) }}</h1>
+            <div class="result-specs">
+                <div class="spec-item"><i class="fa-solid fa-car"></i><span>{{ brand }} {{ model }}</span></div>
+                <div class="spec-item"><i class="fa-solid fa-calendar"></i><span>{{ year }}</span></div>
+                <div class="spec-item"><i class="fa-solid fa-gauge-high"></i><span>{{ "{:,}".format(km_driven) }} km</span></div>
+                <div class="spec-item"><i class="fa-solid fa-gas-pump"></i><span>{{ fuel }}</span></div>
+                <div class="spec-item"><i class="fa-solid fa-gears"></i><span>{{ transmission }}</span></div>
+                <div class="spec-item"><i class="fa-solid fa-user"></i><span>{{ owner }}</span></div>
+                <div class="spec-item"><i class="fa-solid fa-location-dot"></i><span>{{ city }}</span></div>
+            </div>
+            <div class="result-actions">
+                <a href="/predict" class="btn-primary"><i class="fa-solid fa-rotate-left"></i> Predict Another</a>
+                <a href="/profile" class="btn-ghost"><i class="fa-solid fa-clock-rotate-left"></i> View History</a>
+            </div>
+        </div>
+        <div class="result-note">
+            <i class="fa-solid fa-circle-info"></i>
+            Actual market price may vary based on car condition, extra features, and negotiation.
+        </div>
+    </div>
+</section>
+{% endblock %}
