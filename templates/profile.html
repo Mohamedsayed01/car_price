@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Carvo | My Profile{% endblock %}
+{% block content %}
+
+<section class="page-hero profile-hero-bg">
+    <div class="auth-overlay light-overlay"></div>
+    <div class="page-hero-content">
+        <div class="profile-avatar">{{ user.full_name[0].upper() }}</div>
+        <h1>{{ user.full_name }}</h1>
+        <p class="profile-username">@{{ user.username }}</p>
+    </div>
+</section>
+
+<section class="profile-section">
+    <div class="profile-inner">
+
+        <!-- Stats: Total Predictions + Member Since only -->
+        <div class="profile-stats two-cols">
+            <div class="stat-card">
+                <i class="fa-solid fa-chart-bar"></i>
+                <div class="stat-value">{{ predictions|length }}</div>
+                <div class="stat-label">Total Predictions</div>
+            </div>
+            <div class="stat-card">
+                <i class="fa-solid fa-calendar-check"></i>
+                <div class="stat-value">{{ user.created[:10] }}</div>
+                <div class="stat-label">Member Since</div>
+            </div>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Account Info + Edit -->
+            <div class="profile-info-card">
+                <h3><i class="fa-solid fa-id-card"></i> Account Info</h3>
+
+                {% if edit_mode %}
+                <!-- EDIT FORM -->
+                <form method="POST" action="/profile/update" class="edit-form" novalidate>
+                    {% if update_msg %}
+                    <div class="alert {% if update_ok %}alert-success{% else %}alert-error{% endif %} mb">
+                        <i class="fa-solid fa-{% if update_ok %}circle-check{% else %}circle-exclamation{% endif %}"></i>
+                        {{ update_msg }}
+                    </div>
+                    {% endif %}
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-id-card"></i> Full Name</label>
+                        <input type="text" name="full_name" value="{{ user.full_name }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email</label>
+                        <input type="email" name="email" value="{{ user.email }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-key"></i> New Password <span class="optional">(leave blank to keep current)</span></label>
+                        <div class="input-with-toggle">
+                            <input type="password" id="new_pw" name="new_password" placeholder="New password">
+                            <button type="button" class="toggle-pw"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="edit-actions">
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Changes
+                        </button>
+                        <a href="/profile" class="btn-ghost">Cancel</a>
+                    </div>
+                </form>
+                {% else %}
+                <!-- VIEW MODE -->
+                {% if update_msg %}
+                <div class="alert {% if update_ok %}alert-success{% else %}alert-error{% endif %} mb">
+                    <i class="fa-solid fa-{% if update_ok %}circle-check{% else %}circle-exclamation{% endif %}"></i>
+                    {{ update_msg }}
+                </div>
+                {% endif %}
+                <div class="info-row"><span class="info-label">Full Name</span><span>{{ user.full_name }}</span></div>
+                <div class="info-row"><span class="info-label">Username</span><span>@{{ user.username }}</span></div>
+                <div class="info-row"><span class="info-label">Email</span><span>{{ user.email }}</span></div>
+                <div class="info-row"><span class="info-label">Joined</span><span>{{ user.created[:10] }}</span></div>
+                <div class="info-btn-row">
+                    <a href="/profile?edit=1" class="btn-primary">
+                        <i class="fa-solid fa-pen"></i> Edit Profile
+                    </a>
+                    <a href="/predict" class="btn-ghost">
+                        <i class="fa-solid fa-bolt"></i> New Prediction
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- History -->
+            <div class="profile-history-card">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Prediction History</h3>
+                {% if predictions %}
+                <div class="history-list">
+                    {% for p in predictions %}
+                    <div class="history-item">
+                        <div class="history-specs">
+                            <span class="history-badge">{{ p.year }}</span>
+                            <span>{{ p.fuel }}</span>
+                            <span>{{ p.transmission }}</span>
+                            <span>{{ "{:,}".format(p.km_driven) }} km</span>
+                            <span>{{ p.owner }}</span>
+                        </div>
+                        <div class="history-right">
+                            <div class="history-price">EGP {{ "{:,}".format(p.price) }}</div>
+                            <div class="history-date">{{ p.created[:10] }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="history-empty">
+                    <i class="fa-solid fa-car-side"></i>
+                    <p>No predictions yet.</p>
+                    <a href="/predict" class="btn-primary">Make your first prediction</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const togglePw = document.querySelector('.toggle-pw');
+if (togglePw) {
+    togglePw.addEventListener('click', function() {
+        const pw = document.getElementById('new_pw');
+        const icon = this.querySelector('i');
+        pw.type = pw.type === 'password' ? 'text' : 'password';
+        icon.className = pw.type === 'password' ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+    });
+}
+</script>
+{% endblock %}
