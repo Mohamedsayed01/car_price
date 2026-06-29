@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Carvo | Create Account{% endblock %}
+{% block content %}
+<section class="auth-section fullbg register-bg">
+    <div class="auth-overlay"></div>
+    <div class="auth-card wide">
+        <div class="auth-header">
+            <div class="auth-icon"><i class="fa-solid fa-user-plus"></i></div>
+            <h1>Create Account</h1>
+            <p>Join Carvo and start predicting car prices instantly</p>
+        </div>
+        {% if msg %}
+        <div class="alert alert-error"><i class="fa-solid fa-circle-exclamation"></i> {{ msg }}</div>
+        {% endif %}
+        <form method="POST" class="auth-form" novalidate>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-id-card"></i> Full Name</label>
+                    <input type="text" name="full_name" placeholder="Enter your full name"
+                           value="{{ request.form.get('full_name','') }}" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-envelope"></i> Email Address</label>
+                    <input type="email" name="email" placeholder="you@example.com"
+                           value="{{ request.form.get('email','') }}" autocomplete="email" required>
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" name="username" placeholder="Choose a username"
+                           value="{{ request.form.get('username','') }}" autocomplete="username" minlength="3" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-key"></i> Password</label>
+                    <div class="input-with-toggle">
+                        <input type="password" id="password" name="password"
+                               placeholder="Min. 6 characters" autocomplete="new-password" minlength="6" required>
+                        <button type="button" class="toggle-pw"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="password-strength" id="pw-strength"></div>
+            <button type="submit" class="btn-primary full">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelector('.toggle-pw').addEventListener('click', function() {
+    const pw = document.getElementById('password');
+    const icon = this.querySelector('i');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+    icon.className = pw.type === 'password' ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+});
+document.getElementById('password').addEventListener('input', function() {
+    const val = this.value, bar = document.getElementById('pw-strength');
+    let s = 0;
+    if (val.length >= 6) s++; if (val.length >= 10) s++;
+    if (/[A-Z]/.test(val)) s++; if (/[0-9]/.test(val)) s++;
+    if (/[^A-Za-z0-9]/.test(val)) s++;
+    const labels = ['','Weak','Fair','Good','Strong','Very Strong'];
+    const colors = ['','#e74c3c','#e67e22','#f1c40f','#2ecc71','#27ae60'];
+    bar.innerHTML = val.length > 0
+        ? `<div class="pw-strength-row"><span style="color:${colors[s]}">${labels[s]}</span>
+           <div class="pw-bar"><div style="width:${s*20}%;background:${colors[s]}"></div></div></div>` : '';
+});
+</script>
+{% endblock %}
