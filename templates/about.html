@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Carvo | About{% endblock %}
+{% block content %}
+<section class="hero about-hero">
+    <div class="hero-bg about-bg"></div>
+    <div class="hero-content">
+        <div class="hero-badge"><i class="fa-solid fa-circle-info"></i> About Carvo</div>
+        <h1>BUILT FOR<br><span class="accent">EGYPT'S</span><br>CAR MARKET</h1>
+        <p>A machine learning web app that gives you an instant, accurate price estimate for any used car in Egypt.</p>
+        <a href="/predict" class="btn-primary large">Try It Now <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="section-inner">
+        <div class="about-intro">
+            <div class="section-tag">The Problem</div>
+            <h2 class="section-title">Buying & Selling Cars in Egypt is Complicated</h2>
+            <p class="about-p">The Egyptian used car market is vast and unpredictable. Prices vary dramatically based on make, year, mileage, and dozens of other factors. Buyers overpay. Sellers undersell. Carvo fixes that.</p>
+        </div>
+        <div class="about-cards">
+            <div class="about-card">
+                <div class="about-card-num">01</div>
+                <h3>Real Egyptian Data</h3>
+                <p>Our model is trained on real listings collected from major Egyptian car marketplaces — not generic global datasets.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-num">02</div>
+                <h3>Random Forest AI</h3>
+                <p>We use a Random Forest Regressor — one of the most robust ML algorithms — achieving over 94% accuracy on test data.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-num">03</div>
+                <h3>Instant Results</h3>
+                <p>Enter your car's details and get a price estimate in under a second. No waiting, no forms, no agents.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-num">04</div>
+                <h3>Secure by Design</h3>
+                <p>Passwords are hashed with Werkzeug's PBKDF2. Your data is stored locally in SQLite and never shared.</p>
+            </div>
+        </div>
+        <div class="about-stack">
+            <div class="section-tag">Tech Stack</div>
+            <h2 class="section-title">How It's Built</h2>
+            <div class="stack-grid">
+                <div class="stack-item"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="stack-item"><i class="fa-solid fa-flask"></i><span>Flask</span></div>
+                <div class="stack-item"><i class="fa-solid fa-brain"></i><span>Scikit-learn</span></div>
+                <div class="stack-item"><i class="fa-solid fa-table"></i><span>Pandas</span></div>
+                <div class="stack-item"><i class="fa-solid fa-database"></i><span>SQLite</span></div>
+                <div class="stack-item"><i class="fa-brands fa-html5"></i><span>HTML / CSS</span></div>
+            </div>
+        </div>
+        <div class="about-cta">
+            <h2>Ready to find out what your car is really worth?</h2>
+            <div class="hero-actions" style="justify-content:center">
+                <a href="/predict" class="btn-primary large">Start Predicting <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="/register" class="btn-ghost">Create Account</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
