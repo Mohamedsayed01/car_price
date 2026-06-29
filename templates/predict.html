@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% block title %}Carvo | Predict Price{% endblock %}
+{% block content %}
+
+<section class="predict-page-bg">
+    <div class="predict-page-overlay"></div>
+    <div class="predict-page-content">
+
+        <!-- FORM PANEL -->
+        <div id="formPanel" class="predict-inner">
+            <div class="predict-form-header">
+                <h2>Car Details</h2>
+                <p>All fields are required for an accurate estimate</p>
+            </div>
+            <form id="predictForm" novalidate>
+
+                <div class="pform-row">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-car"></i> Brand</label>
+                        <select name="brand" id="brandSelect" required>
+                            <option value="" disabled selected>Select brand</option>
+                            {% for b in brands %}<option value="{{ b }}">{{ b }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-tag"></i> Model</label>
+                        <select name="model" id="modelSelect" required disabled>
+                            <option value="" disabled selected>Select brand first</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pform-row">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-car-side"></i> Body Type</label>
+                        <select name="body_type" required>
+                            <option value="" disabled selected>Select body type</option>
+                            {% for b in bodies %}<option value="{{ b }}">{{ b }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-location-dot"></i> City</label>
+                        <select name="city" required>
+                            <option value="" disabled selected>Select city</option>
+                            <option>Cairo</option><option>Giza</option>
+                            <option>Alexandria</option><option>October City</option>
+                            <option>Mansoura</option><option>Zamalek</option>
+                            <option>Heliopolis</option><option>Nasr City</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pform-row">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-calendar"></i> Year</label>
+                        <input type="number" name="year" placeholder="e.g. 2019" min="1998" max="2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-gauge-high"></i> Kilometers Driven</label>
+                        <input type="number" name="km_driven" placeholder="e.g. 85000" min="0" max="500000" required>
+                    </div>
+                </div>
+
+                <div class="pform-row">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-gas-pump"></i> Fuel Type</label>
+                        <select name="fuel" required>
+                            <option value="" disabled selected>Select fuel type</option>
+                            <option>Petrol</option><option>Diesel</option>
+                            <option>Electric</option><option>CNG</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-gears"></i> Transmission</label>
+                        <select name="transmission" required>
+                            <option value="" disabled selected>Select transmission</option>
+                            <option>Automatic</option><option>Manual</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pform-row single">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-user"></i> Ownership</label>
+                        <select name="owner" required>
+                            <option value="" disabled selected>Select ownership</option>
+                            <option>First Owner</option>
+                            <option>Second Owner</option>
+                            <option>Third Owner</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="formError" class="alert alert-error" style="display:none">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="formErrorMsg"></span>
+                </div>
+
+                <button type="submit" class="btn-primary full" id="submitBtn">
+                    <i class="fa-solid fa-bolt"></i> Get Price Estimate
+                </button>
+            </form>
+        </div>
+
+        <!-- RESULT PANEL -->
+        <div id="resultPanel" class="predict-inner" style="display:none">
+            <div class="inline-result">
+                <div class="result-icon"><i class="fa-solid fa-tags"></i></div>
+                <p class="result-label">Estimated Market Value</p>
+                <h1 class="result-price" id="resultPrice">—</h1>
+                <div class="result-specs" id="resultSpecs"></div>
+                <div class="result-actions">
+                    <button class="btn-primary" id="predictAnotherBtn">
+                        <i class="fa-solid fa-rotate-left"></i> Predict Another
+                    </button>
+                    <a href="/profile" class="btn-ghost">
+                        <i class="fa-solid fa-clock-rotate-left"></i> View History
+                    </a>
+                </div>
+            </div>
+            <div class="result-note">
+                <i class="fa-solid fa-circle-info"></i>
+                Actual market price may vary based on car condition, extra features, and negotiation.
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('brandSelect').addEventListener('change', function () {
+    const modelSel = document.getElementById('modelSelect');
+    modelSel.disabled = true;
+    modelSel.innerHTML = '<option value="" disabled selected>Loading...</option>';
+    fetch(`/api/models/${encodeURIComponent(this.value)}`)
+        .then(r => r.json())
+        .then(models => {
+            modelSel.innerHTML = '<option value="" disabled selected>Select model</option>';
+            models.forEach(m => {
+                const o = document.createElement('option');
+                o.value = m; o.textContent = m;
+                modelSel.appendChild(o);
+            });
+            modelSel.disabled = false;
+        });
+});
+
+document.getElementById('predictForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const data = {};
+    new FormData(this).forEach((v, k) => data[k] = v);
+
+    if (!data.model)                                          { showError('Please select a car model.'); return; }
+    const year = parseInt(data.year), km = parseInt(data.km_driven);
+    if (isNaN(year) || year < 1998 || year > 2026)           { showError('Please enter a valid year (1998–2026).'); return; }
+    if (isNaN(km)   || km < 0     || km > 500000)            { showError('Please enter a valid KM (0–500,000).'); return; }
+
+    document.getElementById('formError').style.display = 'none';
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Predicting...';
+
+    fetch('/api/predict', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    })
+    .then(r => r.json())
+    .then(res => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bolt"></i> Get Price Estimate';
+        if (res.error) { showError(res.error); return; }
+
+        document.getElementById('resultPrice').textContent = 'EGP ' + res.price.toLocaleString();
+        document.getElementById('resultSpecs').innerHTML = [
+            ['fa-car',         `${res.brand} ${res.model}`],
+            ['fa-calendar',     res.year],
+            ['fa-gauge-high',   `${Number(res.km_driven).toLocaleString()} km`],
+            ['fa-gas-pump',     res.fuel],
+            ['fa-gears',        res.transmission],
+            ['fa-user',         res.owner],
+            ['fa-location-dot', res.city],
+        ].map(([i, v]) => `<div class="spec-item"><i class="fa-solid ${i}"></i><span>${v}</span></div>`).join('');
+
+        document.getElementById('formPanel').style.display   = 'none';
+        document.getElementById('resultPanel').style.display = 'block';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    })
+    .catch(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bolt"></i> Get Price Estimate';
+        showError('Something went wrong. Please try again.');
+    });
+});
+
+document.getElementById('predictAnotherBtn').addEventListener('click', function () {
+    document.getElementById('predictForm').reset();
+    const modelSel = document.getElementById('modelSelect');
+    modelSel.innerHTML = '<option value="" disabled selected>Select brand first</option>';
+    modelSel.disabled = true;
+    document.getElementById('resultPanel').style.display = 'none';
+    document.getElementById('formPanel').style.display   = 'block';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+function showError(msg) {
+    document.getElementById('formErrorMsg').textContent = msg;
+    document.getElementById('formError').style.display = 'flex';
+}
+</script>
+{% endblock %}
