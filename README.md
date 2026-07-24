@@ -183,8 +183,6 @@ This project is licensed under the **MIT License** — feel free to use and buil
 ## 👤 Author
 
 **Mohamed Sayed**
-🔗 [GitHub](https://github.com/Mohamedsayed01)
+🔗 [linkedIn](https://www.linkedin.com/in/m0hamed-sayed)
 
 ---
-
-<p align="center">Made with ❤️ in Egypt 🇪🇬</p>
