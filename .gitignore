@@ -1,0 +1,4 @@
+
+# Local databases contain user data. Never commit them.
+*.db
+__pycache__/
